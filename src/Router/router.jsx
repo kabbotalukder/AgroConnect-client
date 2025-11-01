@@ -14,6 +14,7 @@ import MyProdcuts from "../Dashboard/FarmerDashboard/MyProducts";
 import AddProduct from "../Dashboard/FarmerDashboard/AddProduct";
 import MyProducts from "../Dashboard/FarmerDashboard/MyProducts";
 import MyOrders from "../Dashboard/FarmerDashboard/MyOrders";
+import ProfileEdit from "../Components/Profile/ProfileEdit";
 
 export const router = createBrowserRouter([
     {
@@ -50,7 +51,11 @@ export const router = createBrowserRouter([
             },
             {
                 path: 'profile',
-                component: Profile,
+                Component: Profile,
+            },
+            {
+                path: 'updateProfile',
+                Component: ProfileEdit,
             },
 
             // farmer routes
