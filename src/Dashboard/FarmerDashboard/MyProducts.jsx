@@ -2,18 +2,9 @@ import React, { useState, useEffect } from 'react';
 import useAuth from '../../Hooks/useAuth'; // your custom auth hook
 import axios from 'axios';
 import useAxiosSecure from '../../Hooks/useAxiosSecure';
+import { toast } from 'react-toastify';
 
-const ProductCard = ({ product }) => {
-    // const product = {
-    //     name: 'Cauliflower (ফুলকপি)',
-    //     price: 80,
-    //     unit: '1',
-    //     totalSold: 277,
-    //     currency: 'Tk',
-    //     imageUrl: 'https://placehold.co/400x300/f0fff0/000?text=Fresh+Cauliflower'
-    // };
-
-    // Inline SVG components
+const ProductCard = ({ product, handleEdit, handleDelete }) => {
     const CartIcon = (
         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="9" cy="21" r="1"></circle>
@@ -81,6 +72,7 @@ const ProductCard = ({ product }) => {
                 {/* Edit Button (Green) */}
                 <button
                     className="flex-1 flex items-center justify-center bg-green-500 hover:bg-green-600 active:bg-green-700 text-white font-bold py-3 px-4 rounded-lg shadow-md transition duration-150 transform hover:scale-[1.02] focus:outline-none focus:ring-4 focus:ring-green-500/50"
+                    onClick={() => handleEdit(product.id)}
                 >
                     {EditIcon}
                     Edit
@@ -89,6 +81,7 @@ const ProductCard = ({ product }) => {
                 {/* Delete Button (Red) */}
                 <button
                     className="flex-1 flex items-center justify-center bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-bold py-3 px-4 rounded-lg shadow-md transition duration-150 transform hover:scale-[1.02] focus:outline-none focus:ring-4 focus:ring-red-600/50"
+                    onClick={() => handleDelete(product._id)}
                 >
                     {TrashIcon}
                     Delete
@@ -101,8 +94,8 @@ const ProductCard = ({ product }) => {
 const MyProducts = () => {
 
   const { user } = useAuth();
-    const [products, setProducts] = useState([]);
-    const axiosSecure = useAxiosSecure();
+  const [products, setProducts] = useState([]);
+  const axiosSecure = useAxiosSecure();
 
     useEffect(() => {
         const fetchProducts = async () => {
@@ -125,14 +118,40 @@ const MyProducts = () => {
         fetchProducts();
     }, [user.email]); // Dependency array ensures this runs when user.email changes
 
+    const handleEdit = (productId) => {
+        console.log("Edit product with ID:", productId);
+        // Navigate to the edit page or open a modal for editing
+        // Example: navigate(`/edit-product/${productId}`);
+    };
+
+    const handleDelete = async (productId) => {
+        const confirmDelete = window.confirm("Are you sure you want to delete this product?");
+        if (!confirmDelete) return;
+
+        try {
+            const deleteRes = await axiosSecure.delete(`/product/${productId}`);
+            if (deleteRes.data.success) {
+                toast.success("Product deleted successfully");
+                // Update the state to reflect the deletion
+                setProducts((prevProducts) => prevProducts.filter(product => product._id !== productId));
+            } else {
+                toast.error("Failed to delete product");
+            }
+        } catch (err) {
+            console.error(err);
+            toast.error("An error occurred while deleting the product");
+        }
+    };
+
     console.log(products);
 
     return (
         <div className='p-10'>
             <h1 className='text-3xl font-bold mb-10'>My Products</h1>
             <div className='grid grid-cols-4 '>
-                {products.map ((product) => (
-                  <ProductCard product={product}/>
+                {!products.length ? <p>There are no products.</p>
+                : products.map ((product) => (
+                  <ProductCard product={product} handleEdit={handleEdit} handleDelete={handleDelete}/>
                 ))
                 }
             </div>

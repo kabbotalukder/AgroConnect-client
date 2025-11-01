@@ -12,7 +12,6 @@ const DashboardHome = () => {
     if (roleLoading) {
         return <Loading></Loading>;
     }
-
     
     if (role == 'farmer') {
         return <FarmerHome></FarmerHome>

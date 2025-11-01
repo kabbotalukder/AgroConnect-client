@@ -8,8 +8,8 @@ const WelcomePage = () => {
 
             <p className='text-3xl font-normal mb-3'>Are you a Farmer or Buyer?</p>
             <div className='flex flex-col justify-center items-center gap-3 mt-5'>
-                <Link to={'/farmerLogin'} className='px-10.5 py-3 rounded-xl hover:scale-105 transition-all bg-[#1B8748] text-white'>Farmer</Link>
-                <button className='px-12 py-3 rounded-xl hover:scale-105 transition-all bg-[#1CC362] text-white'>Buyer</button>
+                <Link to={'/farmerLogin'} className='px-10.5 py-3 rounded-xl hover:scale-105 hover:bg-[#1B8748] transition-all bg-[#1CC362] text-white'>Farmer</Link>
+                <button className='px-12 py-3 rounded-xl hover:scale-105 hover:bg-[#1B8748] transition-all bg-[#1CC362] text-white'>Buyer</button>
             </div>
         </div>
     );
