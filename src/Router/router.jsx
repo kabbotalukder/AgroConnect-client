@@ -15,6 +15,8 @@ import AddProduct from "../Dashboard/FarmerDashboard/AddProduct";
 import MyProducts from "../Dashboard/FarmerDashboard/MyProducts";
 import MyOrders from "../Dashboard/FarmerDashboard/MyOrders";
 import ProfileEdit from "../Components/Profile/ProfileEdit";
+import AllProducts from "../Dashboard/BuyerDashboard/AllProducts";
+import RootLayout from "../Layout/RootLayout/RootLayout";
 
 export const router = createBrowserRouter([
     {
@@ -82,8 +84,18 @@ export const router = createBrowserRouter([
                 element: <FarmerRoute>
                     <MyOrders></MyOrders>
                 </FarmerRoute>
-            }
+            },
         ]
 
+    },
+    {
+        path: '/buyerLayout',
+        Component: RootLayout,
+        children: [
+            {
+                path: 'allProducts',
+                Component: AllProducts,
+            },
+        ]
     }
 ])
