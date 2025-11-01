@@ -11,7 +11,7 @@ const FarmerLogin = () => {
     const { signImWithGoogle, loginUser, setUser } = useAuth();
     const location = useLocation();
     const navigate = useNavigate()
-    const from = '/';
+    const from = '/dashboard' ;
     const [errorMsg, setErrormsg] = useState('');
 
 
@@ -30,12 +30,11 @@ const FarmerLogin = () => {
             .then((userCredential) => {
                 const user = userCredential.user;
                 setUser(user);
-                toast.success("You have successfully logged in")
-                
-
+                toast.success("You have successfully logged in");
+                navigate(from);
             })
             .catch((error) => {
-                
+
                 const errorMessage = error.message;
                 setErrormsg(errorMessage);
             });
@@ -46,23 +45,25 @@ const FarmerLogin = () => {
 
     const handleGoogleSignIn = () => {
         signImWithGoogle()
-            // .then(async (userCredential) => {
-            //     const user = userCredential.user;
-            //     const userInfo = {
-            //         email: user.email,
-            //         displayName: user.displayName,
-            //         photoURL: user.photoURL,
-            //         role: 'farmer',
-            //         createdAt: new Date().toISOString(),
-            //     }
-            //     const userRes = await axiosInstance.post('/users', userInfo);
-            //     toast.success("You have successfully logged in");
-            //     navigate(from);
-            // })
-            // .catch((error) => {
-            //     const errorMessage = error.message;
-            //     setErrormsg(errorMessage);
-            // });
+            .then(async (userCredential) => {
+                const user = userCredential.user;
+                const farmerInfo = {
+                    email: user.email,
+                    displayName: user.displayName,
+                    role: 'farmer',
+                    createdAt: new Date().toISOString(),
+                }
+                const userRes = await axiosSecure.post('/register/farmer', farmerInfo);
+                if (userRes.data.success) {
+                    setUser(user);
+                    toast.success("Farmer profile created successfully");
+                    navigate(from);
+                }
+            })
+            .catch((error) => {
+                const errorMessage = error.message;
+                console.error(errorMessage);
+            });
     }
 
     return (
@@ -105,7 +106,7 @@ const FarmerLogin = () => {
                             <p className='text-red-400'>Password must be at least 6 characters long</p>
                         )}
                         {
-                            errorMsg && errorMsg =='Firebase: Error (auth/invalid-credential).' &&<p className='text-red-400'>You have entered Wrong Password</p>
+                            errorMsg && errorMsg == 'Firebase: Error (auth/invalid-credential).' && <p className='text-red-400'>You have entered Wrong Password</p>
                         }
 
 
