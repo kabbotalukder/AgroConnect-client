@@ -79,7 +79,7 @@ const AddProduct = () => {
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
                 {/* Product Name */}
                 <div>
-                    <label className="label font-semibold">Store Name</label>
+                    <label className="label font-semibold">Product Name</label>
                     <input
                         type="text"
                         {...register('productName', { required: true })}
@@ -93,7 +93,7 @@ const AddProduct = () => {
 
                 {/* product price */}
                 <div>
-                    <label className="label font-semibold">Product Price</label>
+                    <label className="label font-semibold">Product Price (BDT)</label>
                     <input
                         type="text"
                         {...register('productPrice', { required: true })}
@@ -107,7 +107,7 @@ const AddProduct = () => {
 
                 {/* Product Quantity */}
                 <div>
-                    <label className="label font-semibold">Product Quantity(KG)</label>
+                    <label className="label font-semibold">Product Quantity (KG)</label>
                     <input
                         type="text"
                         {...register('productQuantity', { required: true })}
@@ -137,7 +137,7 @@ const AddProduct = () => {
                         type="submit"
                         className="btn bg-[#1A8748] hover:bg-[#14733c] text-white w-full"
                     >
-                        Create Store
+                        Add Product
                     </button>
                 </div>
             </form>
