@@ -1,19 +1,46 @@
 import React, { useRef } from 'react';
-import { NavLink, Outlet, ScrollRestoration } from 'react-router';
-import { FiHome, FiUser, FiBookOpen, FiX, FiCheckCircle, FiUsers, FiLayers, FiPlusCircle, FiCreditCard, FiPackage, FiShoppingBag } from 'react-icons/fi';
+import { NavLink, Outlet, ScrollRestoration, useNavigate } from 'react-router';
+import {
+    FiHome,
+    FiUser,
+    FiBookOpen,
+    FiX,
+    FiCheckCircle,
+    FiUsers,
+    FiLayers,
+    FiPlusCircle,
+    FiCreditCard,
+    FiPackage,
+    FiShoppingBag,
+    FiLogOut,
+} from 'react-icons/fi';
 import useUserRole from '../../Hooks/useUserRole';
 import useAuth from '../../Hooks/useAuth';
+import { toast } from 'react-toastify';
 
 const DashboardLayout = () => {
-
+    const { user, logOut } = useAuth();
     const drawerRef = useRef();
+    const navigate = useNavigate();
+    const { role, roleLoading } = useUserRole();
 
+    // close drawer on mobile after clicking a link
     const closeDrawer = () => {
         if (drawerRef.current) {
             drawerRef.current.checked = false;
         }
     };
-    const { role, roleLoading } = useUserRole();
+
+    const handleLogout = async () => {
+        try {
+            navigate("/"); 
+            await logOut();
+            toast.success("Logged out successfully");
+        } catch (error) {
+            console.error("Logout failed:", error);
+            toast.error("Logout failed, try again");
+        }
+    };
 
     return (
         <div className="drawer lg:drawer-open">
@@ -30,10 +57,18 @@ const DashboardLayout = () => {
                 <div className="navbar bg-base-300 w-full lg:hidden shadow-md">
                     <div className="flex-none">
                         <label htmlFor="dashboard-drawer" className="btn btn-square btn-ghost">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                viewBox="0 0 24 24" className="inline-block w-6 h-6 stroke-current">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
-                                    d="M4 6h16M4 12h16M4 18h16" />
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                className="inline-block w-6 h-6 stroke-current"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth="2"
+                                    d="M4 6h16M4 12h16M4 18h16"
+                                />
                             </svg>
                         </label>
                     </div>
@@ -44,6 +79,7 @@ const DashboardLayout = () => {
                 <Outlet />
             </div>
 
+            {/* Sidebar */}
             <div className="drawer-side">
                 <label htmlFor="dashboard-drawer" className="drawer-overlay"></label>
                 <ul className="menu bg-base-200 text-base-content min-h-full w-80 p-4 shadow-lg rounded-r-2xl space-y-2">
@@ -51,7 +87,9 @@ const DashboardLayout = () => {
                     {/* Logo with close X on small devices */}
                     <div className="flex items-center justify-between mb-6">
                         <div className='flex items-center gap-2'>
-                            <h1 className='text-3xl font-semibold'><span className='text-[#1A8748]'>Agro</span>Connect</h1>
+                            <h1 className='text-3xl font-semibold'>
+                                <span className='text-[#1A8748]'>Agro</span>Connect
+                            </h1>
                             <button
                                 onClick={closeDrawer}
                                 className="cursor-pointer p-2 rounded-full hover:bg-base-300 transition lg:hidden"
@@ -74,9 +112,8 @@ const DashboardLayout = () => {
                         </NavLink>
                     </li>
 
-                    {/* farmer layout */}
-                    {
-                        !roleLoading && role === 'farmer' &&
+                    {/* Farmer Layout */}
+                    {!roleLoading && role === 'farmer' && (
                         <>
                             <li>
                                 <NavLink
@@ -122,63 +159,47 @@ const DashboardLayout = () => {
                                     <FiShoppingBag className="text-xl" /> My Orders
                                 </NavLink>
                             </li>
-
                         </>
-                    }
+                    )}
 
                     {/* Admin Layout */}
-                    {
-                        !roleLoading && role === 'admin' &&
-                        <>
-                            <li>
-                                <NavLink
-                                    to="/dashboard/teacherRequests"
-                                    className={({ isActive }) =>
-                                        `flex items-center gap-3 px-4 py-3 rounded-lg font-semibold transition-colors duration-200 hover:bg-[#07A698] hover:text-white ${isActive ? 'bg-[#07A698] text-white' : ''}`
-                                    }
-                                    onClick={closeDrawer}
-                                >
-                                    <FiCheckCircle className="text-xl" /> All Users
-                                </NavLink>
-                            </li>
+                    {!roleLoading && role === 'admin' && (
+                        <li>
+                            <NavLink
+                                to="/dashboard/teacherRequests"
+                                className={({ isActive }) =>
+                                    `flex items-center gap-3 px-4 py-3 rounded-lg font-semibold transition-colors duration-200 hover:bg-[#07A698] hover:text-white ${isActive ? 'bg-[#07A698] text-white' : ''}`
+                                }
+                                onClick={closeDrawer}
+                            >
+                                <FiCheckCircle className="text-xl" /> All Users
+                            </NavLink>
+                        </li>
+                    )}
 
-                        </>
-                    }
-
-                    {/* buyer layout */}
-
-                    {
-                        !roleLoading && role === 'buyer' &&
-                        <>
-                            <li>
-                                <NavLink
-                                    to="/dashboard/myOrders"
-                                    className={({ isActive }) =>
-                                        `flex items-center gap-3 px-4 py-3 rounded-lg font-semibold transition-colors duration-200 hover:bg-[#07A698] hover:text-white ${isActive ? 'bg-[#07A698] text-white' : ''}`
-                                    }
-                                    onClick={closeDrawer}
-                                >
-                                    <FiPlusCircle className="text-xl" />My Orders
-                                </NavLink>
-                            </li>
-
-
-                        </>
-                    }
-
+                    {/* Buyer Layout */}
+                    {!roleLoading && role === 'buyer' && (
+                        <li>
+                            <NavLink
+                                to="/dashboard/myOrders"
+                                className={({ isActive }) =>
+                                    `flex items-center gap-3 px-4 py-3 rounded-lg font-semibold transition-colors duration-200 hover:bg-[#07A698] hover:text-white ${isActive ? 'bg-[#07A698] text-white' : ''}`
+                                }
+                                onClick={closeDrawer}
+                            >
+                                <FiShoppingBag className="text-xl" /> My Orders
+                            </NavLink>
+                        </li>
+                    )}
 
                     <li>
-                        <NavLink
-                            to="/"
-                            className={({ isActive }) =>
-                                `flex items-center gap-3 px-4 py-3 rounded-lg font-semibold transition-colors duration-200 hover:bg-[#07A698] hover:text-white ${isActive ? 'bg-[#07A698] text-white' : ''}`
-                            }
-                            onClick={() => {}}
+                        <button
+                            onClick={handleLogout}
+                            className="flex items-center gap-3 px-4 py-3 rounded-lg font-semibold text-left transition-colors duration-200 hover:bg-red-500 hover:text-white w-full"
                         >
-                            <FiUser className="text-xl" /> Logout
-                        </NavLink>
+                            <FiLogOut className="text-xl" /> Logout
+                        </button>
                     </li>
-
 
                 </ul>
             </div>
