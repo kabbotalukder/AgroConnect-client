@@ -10,6 +10,10 @@ import DashboardHome from "../Pages/DashboardHome/DashboardHome";
 import Profile from "../Components/Profile/Profile";
 import FarmerRoute from "../Routes/FarmerRoute";
 import MyStore from "../Dashboard/FarmerDashboard/MyStore";
+import MyProdcuts from "../Dashboard/FarmerDashboard/MyProducts";
+import AddProduct from "../Dashboard/FarmerDashboard/AddProduct";
+import MyProducts from "../Dashboard/FarmerDashboard/MyProducts";
+import MyOrders from "../Dashboard/FarmerDashboard/MyOrders";
 
 export const router = createBrowserRouter([
     {
@@ -54,6 +58,24 @@ export const router = createBrowserRouter([
                 path: 'myStore',
                 element: <FarmerRoute>
                     <MyStore></MyStore>
+                </FarmerRoute>
+            },
+            {
+                path: 'myProducts',
+                element: <FarmerRoute>
+                    <MyProducts></MyProducts>
+                </FarmerRoute>
+            },
+            {
+                path: 'addProduct',
+                element: <FarmerRoute>
+                    <AddProduct></AddProduct>
+                </FarmerRoute>
+            },
+            {
+                path: 'myOrders',
+                element: <FarmerRoute>
+                    <MyOrders></MyOrders>
                 </FarmerRoute>
             }
         ]
