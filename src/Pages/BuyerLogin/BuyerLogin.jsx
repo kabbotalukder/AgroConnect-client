@@ -11,7 +11,7 @@ const BuyerLogin = () => {
     const { signImWithGoogle, loginUser, setUser } = useAuth();
     const location = useLocation();
     const navigate = useNavigate()
-    const from = '/buyerLayout/allProducts'; ;
+    const from = '/buyerLayout/allStores'; ;
     const axiosSecure = useAxiosSecure();
     const [errorMsg, setErrormsg] = useState('');
 

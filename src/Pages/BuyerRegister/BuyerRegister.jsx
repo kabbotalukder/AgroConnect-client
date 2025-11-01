@@ -12,7 +12,7 @@ const BuyerRegister = () => {
     const { createUser, signImWithGoogle, setUser, updateUser } = useAuth();
     const location = useLocation();
     const navigate = useNavigate();
-    const from = '/buyerLayout/allProducts';
+    const from = '/buyerLayout/allStores';
     const axiosSecure = useAxiosSecure();
     const [userNID, setUserNID] = useState('');
     const [coverPic, setCoverPic] = useState(null);

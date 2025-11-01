@@ -19,6 +19,7 @@ import AllProducts from "../Dashboard/BuyerDashboard/AllProducts";
 import RootLayout from "../Layout/RootLayout/RootLayout";
 import BuyerLogin from "../Pages/BuyerLogin/BuyerLogin";
 import BuyerRegister from "../Pages/BuyerRegister/BuyerRegister";
+import StoreProduct from "../Dashboard/BuyerDashboard/StoreProduct/StoreProduct";
 
 export const router = createBrowserRouter([
     {
@@ -95,7 +96,7 @@ export const router = createBrowserRouter([
         Component: RootLayout,
         children: [
             {
-                path: 'allProducts',
+                path: 'allStores',
                 Component: AllProducts,
             },
             {
@@ -105,6 +106,10 @@ export const router = createBrowserRouter([
             {
                 path: 'register',
                 Component: BuyerRegister,
+            },
+            {
+                path: 'store/:storeId',
+                element: <StoreProduct></StoreProduct>
             }
         ]
     }
