@@ -5,14 +5,16 @@ import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import axios from 'axios';
 import { toast } from 'react-toastify';
 import useAuth from '../../Hooks/useAuth';
+import useAxiosSecure from '../../Hooks/useAxiosSecure';
 
 
 const FarmerRegister = () => {
     const { createUser, signImWithGoogle, setUser, updateUser } = useAuth();
     const location = useLocation();
     const navigate = useNavigate();
-    const [profilePic, setProfilePic] = useState('')
-    const from = '/';
+    const from = '/dashboard' ;
+    const axiosSecure = useAxiosSecure();
+    const [userNID, setUserNID] = useState('');
 
     const { register,
         handleSubmit,
@@ -28,13 +30,23 @@ const FarmerRegister = () => {
                 const user = userCredential.user;
 
                 // update userinfo in the database
-                // const userInfo = {
-                //     email: data.email,
-                //     displayName: data.name,
-                //     role: 'farmer',
-                //     createdAt: new Date().toISOString(),
-                // }
-                // const userRes = await axiosInstance.post('/users', userInfo);
+                const farmerInfo = {
+                    email: data.email,
+                    displayName: data.name,
+                    role: 'farmer',
+                    userNID: data.nid,
+                    createdAt: new Date().toISOString(),
+                }
+                const userRes = await axiosSecure.post('/register/farmer', farmerInfo);
+                if (userRes.data.insertedId) {
+                    toast.success("Farmer profile created successfully");
+                    navigate(from);
+                }
+                
+
+
+                // setting user nid into state
+                setUserNID(data.nid);
 
 
                 // set image in the firebase
@@ -43,7 +55,7 @@ const FarmerRegister = () => {
                 }
                 updateUser(userProfile)
                     .then(() => {
-                        setUser({ ...user, displayName: data.name,  })
+                        setUser({ ...user, displayName: data.name, })
                         toast.success("Your Profile has been created")
                         navigate(from);
                     })
@@ -61,32 +73,34 @@ const FarmerRegister = () => {
 
     const handleGoogleSignIn = () => {
         signImWithGoogle()
-            // .then(async (userCredential) => {
-            //     const user = userCredential.user;
-            //     const userInfo = {
-            //         email: user.email,
-            //         displayName: user.displayName,
-            //         photoURL: user.photoURL,
-            //         role: 'farmer',
-            //         createdAt: new Date().toISOString(),
-            //     }
-            //     const userRes = await axiosInstance.post('/users', userInfo);
-
-            //     toast.success("Your Profile has been created")
-            //     navigate(from);
-            // })
-            // .catch((error) => {
-            //     const errorMessage = error.message;
-            //     console.error(errorMessage);
-            // });
+            .then(async (userCredential) => {
+                const user = userCredential.user;
+                const farmerInfo = {
+                    email: user.email,
+                    displayName: user.displayName,
+                    userNID: userNID,
+                    role: 'farmer',
+                    createdAt: new Date().toISOString(),
+                }
+                const userRes = await axiosSecure.post('/register/farmer', farmerInfo);
+                if (userRes.data.success) {
+                    setUser(user);
+                    toast.success("Farmer profile created successfully");
+                    navigate(from);
+                }
+            })
+            .catch((error) => {
+                const errorMessage = error.message;
+                console.error(errorMessage);
+            });
     }
 
 
-    
+
 
     return (
         <div className='flex justify-center items-center flex-col my-10 gap-10'>
-                <h1 className="text-5xl font-semibold mb-5">Farmer Registration</h1>
+            <h1 className="text-5xl font-semibold mb-5">Farmer Registration</h1>
             <div className='flex flex-col justify-start items-center w-100'>
                 <form onSubmit={handleSubmit(onSubmit)}>
                     <fieldset className="fieldset">
