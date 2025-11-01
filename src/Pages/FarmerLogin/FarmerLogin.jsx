@@ -5,6 +5,7 @@ import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import useAuth from '../../Hooks/useAuth';
 
 import { toast } from 'react-toastify';
+import useAxiosSecure from '../../Hooks/useAxiosSecure';
 
 
 const FarmerLogin = () => {
@@ -12,6 +13,7 @@ const FarmerLogin = () => {
     const location = useLocation();
     const navigate = useNavigate()
     const from = '/dashboard' ;
+    const axiosSecure = useAxiosSecure();
     const [errorMsg, setErrormsg] = useState('');
 
 
