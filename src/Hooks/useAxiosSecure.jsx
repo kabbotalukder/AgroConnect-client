@@ -13,8 +13,11 @@ const useAxiosSecure = () => {
         if (!loading && user?.accessToken) {
             // ✅ set request interceptor
             const requestInterceptor = axiosSecure.interceptors.request.use(
-                (config) => {
-                    config.headers.Authorization = `Bearer ${user.accessToken}`;
+                async (config) => {
+                    if (user) {
+                        const token = await user.getIdToken();
+                        config.headers.Authorization = `Bearer ${token}`;
+                    }
                     return config;
                 },
                 (error) => {
