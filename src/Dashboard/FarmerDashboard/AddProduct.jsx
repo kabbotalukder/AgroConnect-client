@@ -88,82 +88,84 @@ const AddProduct = () => {
   };
 
   return (
-    <div className="max-w-2xl mx-auto p-8 bg-base-100 rounded-2xl mt-2 shadow-lg">
-      <h2 className="text-3xl font-bold text-center mb-4 text-[#1A8748]">
-        Add Products
-      </h2>
+    <div className='flex items-center justify-center min-h-[80vh]'>
+      <div className="max-w-2xl mx-auto p-8 bg-base-100 rounded-2xl mt-2">
+        <h2 className="text-3xl font-bold text-center mb-4 text-[#000000]">
+          Add Products
+        </h2>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-        {/* Product Name */}
-        <div>
-          <label className="label font-semibold">Product Name</label>
-          <input
-            type="text"
-            {...register('productName', { required: true })}
-            placeholder="Enter product name"
-            className="input input-bordered w-full"
-          />
-          {errors.productName && (
-            <p className="text-red-400 text-sm">Product name is required</p>
-          )}
-        </div>
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+          {/* Product Name */}
+          <div>
+            <label className="label font-semibold">Product Name</label>
+            <input
+              type="text"
+              {...register('productName', { required: true })}
+              placeholder="Enter product name"
+              className="input input-bordered w-full"
+            />
+            {errors.productName && (
+              <p className="text-red-400 text-sm">Product name is required</p>
+            )}
+          </div>
 
-        {/* Product Price */}
-        <div>
-          <label className="label font-semibold">Product Price (BDT)</label>
-          <input
-            type="number"
-            {...register('productPrice', { required: true })}
-            placeholder="Enter product price"
-            className="input input-bordered w-full"
-          />
-          {errors.productPrice && (
-            <p className="text-red-400 text-sm">Product price is required</p>
-          )}
-        </div>
+          {/* Product Price */}
+          <div>
+            <label className="label font-semibold">Product Price (BDT)</label>
+            <input
+              type="number"
+              {...register('productPrice', { required: true })}
+              placeholder="Enter product price"
+              className="input input-bordered w-full"
+            />
+            {errors.productPrice && (
+              <p className="text-red-400 text-sm">Product price is required</p>
+            )}
+          </div>
 
-        {/* Product Quantity */}
-        <div>
-          <label className="label font-semibold">Product Quantity (KG)</label>
-          <input
-            type="number"
-            {...register('productQuantity', { required: true })}
-            placeholder="Enter product quantity"
-            className="input input-bordered w-full"
-          />
-          {errors.productQuantity && (
-            <p className="text-red-400 text-sm">Product quantity is required</p>
-          )}
-        </div>
+          {/* Product Quantity */}
+          <div>
+            <label className="label font-semibold">Product Quantity (KG)</label>
+            <input
+              type="number"
+              {...register('productQuantity', { required: true })}
+              placeholder="Enter product quantity"
+              className="input input-bordered w-full"
+            />
+            {errors.productQuantity && (
+              <p className="text-red-400 text-sm">Product quantity is required</p>
+            )}
+          </div>
 
-        {/* Product Image Upload */}
-        <div>
-          <label className="label font-semibold">Product Image</label>
-          <input
-            type="file"
-            onChange={handleImageUpload}
-            className="file-input file-input-bordered w-full"
-            accept="image/*"
-          />
+          {/* Product Image Upload */}
+          <div>
+            <label className="label font-semibold">Product Image</label>
+            <input
+              type="file"
+              onChange={handleImageUpload}
+              className="file-input file-input-bordered w-full"
+              accept="image/*"
+            />
 
-          {uploading && (
-            <p className="text-sm text-blue-500 mt-1">Uploading image...</p>
-          )}
-        </div>
+            {uploading && (
+              <p className="text-sm text-blue-500 mt-1">Uploading image...</p>
+            )}
+          </div>
 
-        {/* Submit Button */}
-        <div className="text-center pt-4">
-          <button
-            type="submit"
-            disabled={uploading}
-            className={`btn bg-[#1A8748] hover:bg-[#14733c] text-white w-full ${
-              uploading ? 'opacity-50 cursor-not-allowed' : ''
-            }`}
-          >
-            {uploading ? 'Uploading...' : 'Add Product'}
-          </button>
-        </div>
-      </form>
+          {/* Submit Button */}
+          <div className="text-center pt-4">
+            <button
+              type="submit"
+              disabled={uploading}
+              className={`btn  bg-green-500 hover:bg-green-600 text-white w-full ${
+                uploading ? 'opacity-50 cursor-not-allowed' : ''
+              }`}
+            >
+              {uploading ? 'Uploading...' : 'Add Product'}
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 };

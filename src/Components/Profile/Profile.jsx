@@ -18,7 +18,7 @@ const Profile = () => {
     }
 
     return (
-        <motion.div
+        <div
             className="flex flex-col items-center justify-center min-h-[80vh] px-4"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -36,7 +36,7 @@ const Profile = () => {
 
             </div>
 
-            <div className="bg-base-200 shadow-xl rounded-xl p-8 w-full max-w-md text-center space-y-4">
+            <div className="bg-base-200 shadow-sm rounded-xl p-8 w-full max-w-md text-center space-y-4">
                 <h2 className="text-3xl font-bold flex items-center justify-center gap-2">
                     <FiUser /> {user.displayName}
                 </h2>
@@ -53,9 +53,9 @@ const Profile = () => {
             </div>
 
             <div>
-                <Link to={'/dashboard/updateProfile'} className='btn mt-5 bg-green-400 hover:bg-green-500 text-white hover:scale-105 transition-all'>Update Profile</Link>
+                <Link to={'/dashboard/updateProfile'} className='btn mt-5  bg-green-500 hover:bg-green-600 text-white transition-all'>Update Profile</Link>
             </div>
-        </motion.div>
+        </div>
     );
 };
 

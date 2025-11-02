@@ -8,6 +8,7 @@ const MyProducts = () => {
     const { user } = useAuth();
     const axiosSecure = useAxiosSecure();
     const [products, setProducts] = useState([]);
+    const [searchTerm, setSearchTerm] = useState("");
 
     const [modalOpen, setModalOpen] = useState(false);
     const [selectedProduct, setSelectedProduct] = useState(null);
@@ -32,6 +33,10 @@ const MyProducts = () => {
         };
         fetchProducts();
     }, [user.email]);
+
+    const filteredProducts = products.filter(product =>
+        product.productName.toLowerCase().includes(searchTerm.toLowerCase())
+    );
 
     // Open modal for editing
     const handleEdit = (product) => {
@@ -154,9 +159,20 @@ const MyProducts = () => {
     return (
         <div className="p-10">
             <h1 className="text-3xl font-bold mb-10">My Products</h1>
+            {/* Search Input */}
+            <div className="mb-6">
+                <input
+                    type="text"
+                    placeholder="Search by product name..."
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    className="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none"
+                />
+            </div>
+
             <div className="grid grid-cols-4 gap-6">
-                {products.length === 0 ? <p>There are no products.</p>
-                    : products.map(product => <ProductCard key={product._id} product={product} />)
+                {filteredProducts.length === 0 ? <p>There are no products.</p>
+                    : filteredProducts.map(product => <ProductCard key={product._id} product={product} />)
                 }
             </div>
 

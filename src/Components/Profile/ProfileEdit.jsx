@@ -75,48 +75,51 @@ const ProfileEdit = () => {
     };
 
     return (
-        <div className="max-w-md mx-auto mt-10 p-8 bg-base-100 rounded-2xl shadow-lg">
-            <h2 className="text-2xl font-bold text-center mb-6 text-[#1A8748]">
-                Edit Profile
-            </h2>
+        <div className="flex items-center justify-center min-h-[80vh]   ">
+            <div className="max-w-md mx-auto p-8 bg-base-100 rounded-2xl">
+                <h2 className="text-2xl font-bold text-center mb-6 text-[#000000]">
+                    Edit Profile
+                </h2>
 
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-                {/* Name */}
-                <div>
-                    <label className="label font-semibold">Name</label>
-                    <input
-                        type="text"
-                        {...register('name', { required: true })}
-                        placeholder="Enter your name"
-                        className="input input-bordered w-full"
-                    />
-                    {errors.name && (
-                        <p className="text-red-400 text-sm">Name is required</p>
-                    )}
-                </div>
+                <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+                    {/* Name */}
+                    <div>
+                        <label className="label font-semibold">Name</label>
+                        <input
+                            type="text"
+                            {...register('name', { required: true })}
+                            placeholder="Enter your name"
+                            className="input input-bordered w-full"
+                        />
+                        {errors.name && (
+                            <p className="text-red-400 text-sm">Name is required</p>
+                        )}
+                    </div>
 
-                {/* Profile Image */}
-                <div>
-                    <label className="label font-semibold">Profile Picture</label>
-                    <input
-                        type="file"
-                        onChange={handleImageUpload}
-                        className="file-input file-input-bordered w-full"
-                        required
-                    />
-                </div>
+                    {/* Profile Image */}
+                    <div>
+                        <label className="label font-semibold">Profile Picture</label>
+                        <input
+                            type="file"
+                            onChange={handleImageUpload}
+                            className="file-input file-input-bordered w-full"
+                            required
+                        />
+                    </div>
 
-                {/* Submit */}
-                <div className="text-center pt-4">
-                    <button
-                        type="submit"
-                        className="btn bg-[#1A8748] hover:bg-[#14733c] text-white w-full"
-                    >
-                        Update Profile
-                    </button>
-                </div>
-            </form>
+                    {/* Submit */}
+                    <div className="text-center pt-4">
+                        <button
+                            type="submit"
+                            className="btn bg-green-500 hover:bg-green-600 text-white w-full"
+                        >
+                            Update Profile
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
+        
     );
 };
 
