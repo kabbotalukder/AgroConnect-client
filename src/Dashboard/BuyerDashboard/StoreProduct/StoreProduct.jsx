@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import { toast } from "react-toastify";
 import useAxiosSecure from "../../../Hooks/useAxiosSecure";
 import { FaUserCircle, FaStar, FaBookmark, FaMapMarkerAlt } from "react-icons/fa";
@@ -102,7 +102,7 @@ const StoreProduct = () => {
             total,
             received: false,
             status: false,
-            delivary : 'order placed',
+            delivary: 'order placed',
             date: new Date().toISOString(),
         };
 
@@ -267,8 +267,8 @@ const StoreProduct = () => {
                                             key={day}
                                             onClick={toggleDay}
                                             className={`px-2 py-1 text-xs rounded ${isSelected
-                                                    ? "bg-emerald-500 text-white"
-                                                    : "bg-gray-100 text-gray-600"
+                                                ? "bg-emerald-500 text-white"
+                                                : "bg-gray-100 text-gray-600"
                                                 }`}
                                         >
                                             {day}
@@ -293,13 +293,19 @@ const StoreProduct = () => {
                             <span>{total.toFixed(2)} Tk</span>
                         </div>
 
-                        <button
-                            onClick={handleSubscribe}
-                            disabled={cart.length === 0}
-                            className="w-full bg-emerald-500 hover:bg-emerald-600 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-medium py-3 rounded-lg mt-3 transition-colors"
-                        >
-                            Subscribe
-                        </button>
+                        {user ? (<>
+                            <button
+                                onClick={handleSubscribe}
+                                disabled={cart.length === 0}
+                                className="w-full bg-emerald-500 hover:bg-emerald-600 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-medium py-3 rounded-lg mt-3 transition-colors"
+                            >
+                                Subscribe
+                            </button>
+
+                        </>) : (<>
+                        <Link className="w-full bg-emerald-500 hover:bg-emerald-600 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-medium py-3 rounded-lg mt- transition-colors px-10 " to={'/buyerLayout/login'}>Login to Subscribe</Link>
+                        
+                        </>)}
                     </div>
                 </div>
             </div>
