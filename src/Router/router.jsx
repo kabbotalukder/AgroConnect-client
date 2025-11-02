@@ -22,6 +22,12 @@ import BuyerRegister from "../Pages/BuyerRegister/BuyerRegister";
 import StoreProduct from "../Dashboard/BuyerDashboard/StoreProduct/StoreProduct";
 import BuyerRoute from "../Routes/BuyerRoute";
 import Subscriptions from "../Dashboard/BuyerDashboard/Subscriptions";
+import AdminLogin from "../Pages/AdminLogin/AdminLogin";
+import AllUser from "../Dashboard/AdminDahboard/AllUser";
+import AdminRoute from "../Routes/AdminRoute";
+import AllBuyer from "../Dashboard/AdminDahboard/AllBuyer";
+import AllSubscriptions from "../Dashboard/AdminDahboard/AllSubscriptions";
+import ShowMap from "../Dashboard/AdminDahboard/ShowMap";
 
 export const router = createBrowserRouter([
     {
@@ -97,6 +103,33 @@ export const router = createBrowserRouter([
                 element: <BuyerRoute>
                     <Subscriptions></Subscriptions>
                 </BuyerRoute>
+            },
+
+
+            // admin layout
+            {
+                path: 'allFarmer',
+                element: <AdminRoute>
+                    <AllUser></AllUser>
+                </AdminRoute>
+            },
+            {
+                path: 'allBuyer',
+                element: <AdminRoute>
+                    <AllBuyer></AllBuyer>
+                </AdminRoute>
+            },
+            {
+                path: 'allSubscriptions',
+                element: <AdminRoute>
+                    <AllSubscriptions></AllSubscriptions>
+                </AdminRoute>
+            },
+            {
+                path: 'location',
+                element: <AdminRoute>
+                    <ShowMap></ShowMap>
+                </AdminRoute>
             }
         ]
 
@@ -123,4 +156,12 @@ export const router = createBrowserRouter([
             }
         ]
     },
+
+    // admin login
+    {
+        path: '/admin',
+        element: 
+            <AdminLogin></AdminLogin>
+    }
+
 ])
