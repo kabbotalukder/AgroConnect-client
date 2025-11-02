@@ -33,7 +33,7 @@ const DashboardLayout = () => {
 
     const handleLogout = async () => {
         try {
-            navigate("/"); 
+            navigate("/");
             await logOut();
             toast.success("Logged out successfully");
         } catch (error) {
@@ -164,17 +164,52 @@ const DashboardLayout = () => {
 
                     {/* Admin Layout */}
                     {!roleLoading && role === 'admin' && (
-                        <li>
-                            <NavLink
-                                to="/dashboard/teacherRequests"
-                                className={({ isActive }) =>
-                                    `flex items-center gap-3 px-4 py-3 rounded-lg font-semibold transition-colors duration-200 hover:bg-[#07A698] hover:text-white ${isActive ? 'bg-[#07A698] text-white' : ''}`
-                                }
-                                onClick={closeDrawer}
-                            >
-                                <FiCheckCircle className="text-xl" /> All Users
-                            </NavLink>
-                        </li>
+                        <>
+                            <li>
+                                <NavLink
+                                    to="/dashboard/allFarmer"
+                                    className={({ isActive }) =>
+                                        `flex items-center gap-3 px-4 py-3 rounded-lg font-semibold transition-colors duration-200 hover:bg-[#07A698] hover:text-white ${isActive ? 'bg-[#07A698] text-white' : ''}`
+                                    }
+                                    onClick={closeDrawer}
+                                >
+                                    <FiUser className="text-xl" /> All Farmer
+                                </NavLink>
+                            </li>
+                            <li>
+                                <NavLink
+                                    to="/dashboard/allBuyer"
+                                    className={({ isActive }) =>
+                                        `flex items-center gap-3 px-4 py-3 rounded-lg font-semibold transition-colors duration-200 hover:bg-[#07A698] hover:text-white ${isActive ? 'bg-[#07A698] text-white' : ''}`
+                                    }
+                                    onClick={closeDrawer}
+                                >
+                                    <FiUser className="text-xl" /> All Buyers
+                                </NavLink>
+                            </li>
+                            <li>
+                                <NavLink
+                                    to="/dashboard/allSubscriptions"
+                                    className={({ isActive }) =>
+                                        `flex items-center gap-3 px-4 py-3 rounded-lg font-semibold transition-colors duration-200 hover:bg-[#07A698] hover:text-white ${isActive ? 'bg-[#07A698] text-white' : ''}`
+                                    }
+                                    onClick={closeDrawer}
+                                >
+                                    <FiCheckCircle className="text-xl" /> All Purchases
+                                </NavLink>
+                            </li>
+                            <li>
+                                <NavLink
+                                    to="/dashboard/location"
+                                    className={({ isActive }) =>
+                                        `flex items-center gap-3 px-4 py-3 rounded-lg font-semibold transition-colors duration-200 hover:bg-[#07A698] hover:text-white ${isActive ? 'bg-[#07A698] text-white' : ''}`
+                                    }
+                                    onClick={closeDrawer}
+                                >
+                                    <FiCheckCircle className="text-xl" /> Map
+                                </NavLink>
+                            </li>
+                        </>
                     )}
 
                     {/* Buyer Layout */}
@@ -187,7 +222,7 @@ const DashboardLayout = () => {
                                 }
                                 onClick={closeDrawer}
                             >
-                                <FiShoppingBag className="text-xl" /> My Subscriptions
+                                <FiShoppingBag className="text-xl" /> My Purchases
                             </NavLink>
                         </li>
                     )}
