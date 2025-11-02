@@ -20,6 +20,8 @@ import RootLayout from "../Layout/RootLayout/RootLayout";
 import BuyerLogin from "../Pages/BuyerLogin/BuyerLogin";
 import BuyerRegister from "../Pages/BuyerRegister/BuyerRegister";
 import StoreProduct from "../Dashboard/BuyerDashboard/StoreProduct/StoreProduct";
+import BuyerRoute from "../Routes/BuyerRoute";
+import Subscriptions from "../Dashboard/BuyerDashboard/Subscriptions";
 
 export const router = createBrowserRouter([
     {
@@ -88,6 +90,14 @@ export const router = createBrowserRouter([
                     <MyOrders></MyOrders>
                 </FarmerRoute>
             },
+
+            // Buyer dashboard
+            {
+                path: 'mySubscriptions',
+                element: <BuyerRoute>
+                    <Subscriptions></Subscriptions>
+                </BuyerRoute>
+            }
         ]
 
     },
@@ -112,5 +122,5 @@ export const router = createBrowserRouter([
                 element: <StoreProduct></StoreProduct>
             }
         ]
-    }
+    },
 ])

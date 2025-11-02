@@ -181,13 +181,13 @@ const DashboardLayout = () => {
                     {!roleLoading && role === 'buyer' && (
                         <li>
                             <NavLink
-                                to="/dashboard/myOrders"
+                                to="/dashboard/mySubscriptions"
                                 className={({ isActive }) =>
                                     `flex items-center gap-3 px-4 py-3 rounded-lg font-semibold transition-colors duration-200 hover:bg-[#07A698] hover:text-white ${isActive ? 'bg-[#07A698] text-white' : ''}`
                                 }
                                 onClick={closeDrawer}
                             >
-                                <FiShoppingBag className="text-xl" /> My Orders
+                                <FiShoppingBag className="text-xl" /> My Subscriptions
                             </NavLink>
                         </li>
                     )}
